@@ -2,7 +2,7 @@
   "name": "mulesoft-secure-properties",
   "displayName": "MuleSoft Secure Properties",
   "description": "MuleSoft-compatible secure configuration property encryption/decryption.",
-  "version": "0.0.2",
+  "version": "0.0.3",
   "publisher": "ThomasSchramm",
   "author": "Thomas Schramm",
   "license": "MIT",
