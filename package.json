@@ -1,6 +1,6 @@
 {
-  "name": "mule-secure-properties",
-  "displayName": "Mule Secure Properties",
+  "name": "mulesoft-secure-properties",
+  "displayName": "MuleSoft Secure Properties",
   "description": "MuleSoft-compatible secure configuration property encryption/decryption.",
   "version": "0.0.2",
   "publisher": "ThomasSchramm",
