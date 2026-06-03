@@ -3,7 +3,7 @@
   "displayName": "Mule Secure Properties",
   "description": "MuleSoft-compatible secure configuration property encryption/decryption.",
   "version": "0.0.1",
-  "publisher": "Thomas Schramm",
+  "publisher": "ThomasSchramm",
   "author": "Thomas Schramm",
   "license": "MIT",
   "icon": "resources/icon-128.png",
@@ -91,7 +91,7 @@
     "vscode:prepublish": "node esbuild.js --production",
     "test:unit": "vitest run",
     "test:watch": "vitest",
-    "gen:vectors": "powershell -ExecutionPolicy Bypass -File tools/gen-vectors.ps1",
+    "gen:vectors": "echo 'Run manually: powershell -ExecutionPolicy Bypass -File tools/gen-vectors.ps1 -JdkBin <path> -Repo <path>'",
     "typecheck": "tsc --noEmit",
     "package": "vsce package",
     "publish": "vsce publish"
