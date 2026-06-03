@@ -1,0 +1,107 @@
+{
+  "name": "mule-secure-properties",
+  "displayName": "Mule Secure Properties",
+  "description": "MuleSoft-compatible secure configuration property encryption/decryption.",
+  "version": "0.0.1",
+  "publisher": "Thomas Schramm",
+  "author": "Thomas Schramm",
+  "license": "MIT",
+  "icon": "resources/icon-128.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/schramm42/mule-secure-properties-vscode.git"
+  },
+  "bugs": {
+    "url": "https://github.com/schramm42/mule-secure-properties-vscode/issues"
+  },
+  "homepage": "https://github.com/schramm42/mule-secure-properties-vscode#readme",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./dist/extension.js",
+  "activationEvents": [],
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "mule-secure-properties",
+          "title": "Mule Secure Properties",
+          "icon": "resources/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "mule-secure-properties": [
+        {
+          "id": "muleCryptoView",
+          "name": "Encrypt / Decrypt",
+          "type": "webview"
+        },
+        {
+          "id": "muleBase64View",
+          "name": "Base64",
+          "type": "webview"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "muleSecure.encryptSelection",
+        "title": "Mule: Encrypt Selection"
+      },
+      {
+        "command": "muleSecure.decryptSelection",
+        "title": "Mule: Decrypt Selection"
+      },
+      {
+        "command": "muleSecure.manageKeys",
+        "title": "Mule: Manage Keys",
+        "category": "Mule Secure",
+        "icon": "$(gear)"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "muleSecure.encryptSelection",
+          "when": "editorHasSelection && (resourceLangId == yaml || resourceExtname == .properties)",
+          "group": "1_modification"
+        },
+        {
+          "command": "muleSecure.decryptSelection",
+          "when": "editorHasSelection && (resourceLangId == yaml || resourceExtname == .properties)",
+          "group": "1_modification"
+        }
+      ],
+      "view/title": [
+        {
+          "command": "muleSecure.manageKeys",
+          "when": "view == muleCryptoView",
+          "group": "navigation"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "build": "node esbuild.js",
+    "watch": "node esbuild.js --watch",
+    "vscode:prepublish": "node esbuild.js --production",
+    "test:unit": "vitest run",
+    "test:watch": "vitest",
+    "gen:vectors": "powershell -ExecutionPolicy Bypass -File tools/gen-vectors.ps1",
+    "typecheck": "tsc --noEmit",
+    "package": "vsce package",
+    "publish": "vsce publish"
+  },
+  "devDependencies": {
+    "@types/node": "20.x",
+    "@types/vscode": "^1.90.0",
+    "@vscode/vsce": "^3.2.0",
+    "esbuild": "^0.21.0",
+    "typescript": "^5.4.0",
+    "vitest": "^1.6.0"
+  }
+}

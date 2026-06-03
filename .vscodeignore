@@ -1,0 +1,17 @@
+.vscode/**
+.claude/**
+.remember/**
+.github/**
+src/**
+test/**
+tools/**
+docs/**
+node_modules/**
+**/*.map
+**/*.ts
+esbuild.js
+tsconfig.json
+vitest.config.ts
+package-lock.json
+.gitignore
+.gitattributes
