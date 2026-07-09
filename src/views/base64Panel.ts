@@ -1,5 +1,5 @@
 import * as vscode from 'vscode';
-import { nonce } from './webviewUtils';
+import { nonce, COPY_ICON, copyButtonScript } from './webviewUtils';
 
 interface B64Message { type: 'run'; op: 'encode' | 'decode'; input: string; }
 
@@ -33,11 +33,22 @@ textarea{width:100%;min-height:70px;box-sizing:border-box;margin-top:4px;font-fa
 textarea:focus{outline:1px solid var(--vscode-focusBorder);outline-offset:-1px}
 button{margin-top:4px;padding:4px 6px;border-radius:2px;font-family:inherit;font-size:12px;cursor:pointer;background:var(--vscode-button-background);color:var(--vscode-button-foreground);border:1px solid var(--vscode-button-border, transparent)}
 button:hover{background:var(--vscode-button-hoverBackground)}
-.row{display:flex;gap:8px}.row>*{flex:1}</style></head>
+.row{display:flex;gap:8px}.row>*{flex:1}
+.output-row{display:flex;align-items:center;justify-content:space-between;margin-top:8px}
+.output-row label{margin-top:0}
+.icon-btn{width:auto;margin-top:0;padding:3px;display:inline-flex;align-items:center;justify-content:center;background:transparent;border:1px solid transparent}
+.icon-btn:hover:not(:disabled){background:var(--vscode-toolbar-hoverBackground, rgba(128,128,128,0.2))}
+.icon-btn:disabled{opacity:0.4;cursor:default}
+.icon-btn svg{display:block;pointer-events:none}
+</style></head>
 <body>
   <label>Input</label><textarea id="input"></textarea>
   <div class="row"><button id="enc">Encode</button><button id="dec">Decode</button></div>
-  <label>Output</label><textarea id="output" readonly></textarea>
+  <div class="output-row">
+    <label for="output">Output</label>
+    <button id="copyBtn" class="icon-btn" type="button" title="Copy to clipboard" disabled>${COPY_ICON}</button>
+  </div>
+  <textarea id="output" readonly></textarea>
 <script nonce="${n}">
   const vscode = acquireVsCodeApi();
   function run(op){ vscode.postMessage({type:'run',op,input:document.getElementById('input').value}); }
@@ -45,7 +56,9 @@ button:hover{background:var(--vscode-button-hoverBackground)}
   document.getElementById('dec').addEventListener('click',()=>run('decode'));
   window.addEventListener('message',(e)=>{ if(e.data.type==='result'){
     document.getElementById('output').value = e.data.ok ? e.data.output : ('Error: '+e.data.error);
+    refreshCopyButton();
   }});
+  ${copyButtonScript()}
 </script></body></html>`;
   }
 }

@@ -2,7 +2,7 @@ import * as vscode from 'vscode';
 import { encrypt, decrypt, CipherOptions } from '../crypto/muleCipher';
 import { ALGORITHMS, MODES, Algorithm, Mode } from '../crypto/algorithms';
 import { KeyStore } from '../storage/keyStore';
-import { nonce, escapeHtml } from './webviewUtils';
+import { nonce, escapeHtml, COPY_ICON, copyButtonScript } from './webviewUtils';
 
 interface RunMessage {
   type: 'run';
@@ -81,6 +81,12 @@ export class CryptoPanel implements vscode.WebviewViewProvider {
   .row { display:flex; gap:8px; }
   .row > * { flex:1; }
   .err { color: var(--vscode-errorForeground); white-space:pre-wrap; }
+  .output-row { display:flex; align-items:center; justify-content:space-between; margin-top:8px; }
+  .output-row label { margin-top:0; }
+  .icon-btn { width:auto; margin-top:0; padding:3px; display:inline-flex; align-items:center; justify-content:center; background:transparent; border:1px solid transparent; }
+  .icon-btn:hover:not(:disabled) { background: var(--vscode-toolbar-hoverBackground, rgba(128,128,128,0.2)); }
+  .icon-btn:disabled { opacity:0.4; cursor:default; }
+  .icon-btn svg { display:block; pointer-events:none; }
 </style></head>
 <body>
   <div class="row">
@@ -96,7 +102,11 @@ export class CryptoPanel implements vscode.WebviewViewProvider {
     <button id="encryptBtn">Encrypt</button>
     <button id="decryptBtn">Decrypt</button>
   </div>
-  <label>Output<textarea id="output" readonly></textarea></label>
+  <div class="output-row">
+    <label for="output">Output</label>
+    <button id="copyBtn" class="icon-btn" type="button" title="Copy to clipboard" disabled>${COPY_ICON}</button>
+  </div>
+  <textarea id="output" readonly></textarea>
   <div id="error" class="err"></div>
 <script nonce="${n}">
   const vscode = acquireVsCodeApi();
@@ -119,8 +129,10 @@ export class CryptoPanel implements vscode.WebviewViewProvider {
     if (m.type === 'result') {
       document.getElementById('output').value = m.ok ? m.output : '';
       document.getElementById('error').textContent = m.ok ? '' : m.error;
+      refreshCopyButton();
     }
   });
+  ${copyButtonScript()}
 </script>
 </body></html>`;
   }
